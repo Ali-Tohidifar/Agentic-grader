@@ -1,0 +1,22 @@
+Task: Grade Question 7 Part 2 only [4 marks]. The student must answer three things about a transformer multi-head attention block with H heads, each producing output of shape T × dv:
+(1) State the shape after concatenating the H head outputs.
+(2) Explain why W_O must have shape R^(Hdv × d).
+(3) State the output shape of the feedforward network (FFN) applied to the full sequence.
+
+Correct answers:
+(1) Concatenated shape is T × (H*dv) — H heads each of shape T × dv are concatenated along the last dimension.
+(2) W_O must be R^(Hdv × d) so that the matrix product (T × Hdv)(Hdv × d) = (T × d), restoring the original embedding dimension d.
+(3) FFN output shape is T × d — the FFN is applied independently to each of the T tokens, each of dimension d, so the output is T × d.
+
+Rubric (4 marks, strict — award stated marks only if the criterion is fully correct, 0 otherwise):
+(1 mark) Correct concatenated shape: T × (H*dv) or equivalently T × Hdv. Award 0 if H or dv is missing, if dimensions are swapped, or if the shape is stated as a scalar or wrong form.
+(1 mark) Correct shape of W_O stated as R^(Hdv × d) AND a correct justification: the multiplication (T × Hdv)(Hdv × d) = (T × d) must be shown or clearly implied to restore dimension d. Award 0 if the shape is stated without justification, if the justification is wrong, or if rows and columns of W_O are swapped.
+(2 marks) Correct FFN output shape T × d. Award 2 if correct, 0 if wrong. No partial credit for this criterion.
+
+Strict policy: Grades are awarded only to final answers. Do not give benefit of the doubt. Equivalent correct notations are acceptable (e.g. (T, Hdv), T-by-Hdv, or Hdv×d written as (Hdv, d)) as long as the meaning is unambiguous and correct. Vague statements like "same shape as input" without stating T × d explicitly earn 0.
+
+Output format:
+Score: <score>/4
+Deductions:
+- <criterion>: one sentence to the student — what was wrong and what the correct answer is.
+If full marks: "Deductions: None -- good job."

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Grading Assistant</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>AI Grading Assistant</h1>
+        <p>Deep Learning TA mode</p>
+      </header>
+
+      <section class="card actions">
+        <button id="selectAnalyzeBtn" class="primary">Analyze</button>
+        <div class="debug-row">
+          <button id="exportLogsBtn" class="secondary">Save Logs Locally</button>
+          <button id="clearLogsBtn" class="secondary">Clear Logs</button>
+        </div>
+        <p id="statusText" class="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card">
+        <details id="settingsDetails" open>
+          <summary>Gemini Settings</summary>
+
+          <div class="field-group">
+            <label for="apiKeyInput">Gemini API Key (session-only)</label>
+            <div class="key-row">
+              <input
+                id="apiKeyInput"
+                type="password"
+                placeholder="Paste API key"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button id="saveKeyBtn" class="secondary">Save</button>
+              <button id="clearKeyBtn" class="secondary danger">Clear</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="modelSelect">Gemini Model</label>
+            <select id="modelSelect"></select>
+          </div>
+
+          <div class="field-group">
+            <details class="howto-guide">
+              <summary>How to write a good prompt</summary>
+              <ol class="howto-list">
+                <li><strong>Task</strong> -- What to grade, which question/part, total marks available.</li>
+                <li><strong>Rubric</strong> -- Each grading criterion with its point value.</li>
+                <li><strong>Constraints</strong> -- Partial marks policy, what to ignore, edge cases to watch for.</li>
+                <li><strong>Output format</strong> -- Exact shape of the output you expect (score line, deductions list, etc.).</li>
+              </ol>
+            </details>
+            <label for="promptInput">Prompt</label>
+            <textarea
+              id="promptInput"
+              rows="8"
+              placeholder="Task: Grade Question 5 Part B [6 marks].&#10;Rubric: high/low detection(1), traversal(1), init vars(1), ...&#10;Constraints: Allow partial marks where intent is correct.&#10;Output format: Score: <score>/6 then Deductions list."
+            ></textarea>
+          </div>
+
+          <div class="field-group">
+            <details>
+              <summary>Advanced: System Instruction</summary>
+              <div class="field-group">
+                <textarea id="systemInstructionInput" rows="4"></textarea>
+              </div>
+            </details>
+          </div>
+
+          <div class="field-group">
+            <label for="promptPreviewOutput">Prompt Sent to LLM (exact preview)</label>
+            <textarea id="promptPreviewOutput" rows="10" readonly></textarea>
+          </div>
+
+          <div class="field-group config-actions">
+            <button id="exportConfigBtn" class="secondary">Export Prompt Config</button>
+            <button id="importConfigBtn" class="secondary">Import Prompt Config</button>
+            <input
+              id="importConfigInput"
+              type="file"
+              accept="application/json,.json"
+              hidden
+            />
+          </div>
+        </details>
+      </section>
+
+      <section class="card">
+        <details id="thinkingDetails" open>
+          <summary>Thinking Process</summary>
+          <pre id="thinkingOutput" class="thinking-output"></pre>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>Score</h2>
+        <div id="scoreOutput" class="score-output"></div>
+      </section>
+
+      <section class="card">
+        <div class="deductions-header">
+          <h2>Deductions</h2>
+          <button id="copyDeductionsBtn" class="secondary copy-btn">Copy</button>
+        </div>
+        <div id="deductionsOutput" class="deductions-output"></div>
+      </section>
+
+      <section class="card">
+        <details id="rawOutputDetails">
+          <summary>Raw Model Output</summary>
+          <pre id="rawOutput" class="raw-output"></pre>
+        </details>
+      </section>
+    </main>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+Task: Grade Question 4 Part A only [5 marks]. The student must implement classify_sensors(sensor_dict), which takes a dict of sensor IDs (str) to status messages (str) and returns a new dict where each key is a category ("pressure", "temperature", "flow") and each value is a list of sensor IDs that belong to that category. A category key must only appear if at least one sensor matches it. Matching must be case-insensitive. A single sensor can appear in multiple categories.
+
+Correct solution logic:
+- Initialize an empty result dict.
+- Iterate over sensor_dict and for each sensor_id get the report lowercased.
+- Use three separate if statements (not if/elif/else) to check for "pressure", "temperature", "flow" in the report.
+- Only add the category key when a match is found (lazy initialization of the list).
+- Append the sensor_id to the matching category list.
+- Return the result dict.
+
+Rubric (5 marks, strict — award stated marks only if the criterion is fully correct):
+(0.5 mark) Initializes an empty result dict (e.g. result = {}).
+(1.0 mark) Iterates over the input dict and correctly accesses each sensor's report (e.g. sensor_dict[sensor_id] or .items()).
+(1.0 mark) Checks each report for all three keywords "pressure", "temperature", "flow" using case-insensitive comparison (e.g. .lower() or .casefold()). Award 0 if case is not handled or if only some keywords are checked.
+(1.0 mark) Uses three separate if statements (not if/elif/else), allowing a sensor to appear in multiple categories. Award 0 if if/elif/else is used — this would prevent multi-category membership.
+(0.5 mark) Only adds a category key when at least one sensor matches (no empty lists in the result). Award 0 if all three categories are pre-initialized as empty lists.
+(0.5 mark) Correctly appends the matching sensor_id (not the report or some other value) to the right category list.
+(0.5 mark) Returns the completed result dict.
+
+Strict policy: Incorrect Python indentation is always wrong. Do not give benefit of the doubt. Equivalent correct implementations are acceptable (e.g. using .get(), defaultdict, .items()) as long as the logic and correctness criteria are met.
+
+Output format:
+Score: <score>/5
+Deductions:
+- <criterion>: one short sentence to the student — what was wrong and what was expected.
+If full marks: "Deductions: None -- good job."

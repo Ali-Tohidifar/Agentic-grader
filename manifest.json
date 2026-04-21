@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "AI Grading Assistant Side Panel",
+  "description": "Capture the visible window and grade student work with Gemini.",
+  "version": "1.0.0",
+  "action": {
+    "default_title": "Open AI Grader"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "activeTab",
+    "tabs",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "<all_urls>"
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}

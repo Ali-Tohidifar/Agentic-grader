@@ -1,0 +1,33 @@
+Q2.2:
+Task: Grade Question 2 Part (2) only [4 marks]. The student must compute dL/dW1 using the chain rule for a one-hidden-layer neural network with ReLU hidden activation and sigmoid output. The correct final answer is: $\frac{\partial \mathcal{L}}{\partial W_{1,jk}} = (\hat{y} - y)\, w_{2,j}\, \phi'(a_j)\, x_k$ for $j=1,\ldots,m$ and $k=1,\ldots,d$.
+
+Rubric (4 marks, strict — award 0 or 1 per criterion, no partial credit within a criterion):
+(1 mark) States $\frac{\partial \mathcal{L}}{\partial s} = \hat{y} - y$. Wrong sign or wrong terms: 0.
+(1 mark) Correctly applies chain rule to get $\frac{\partial \mathcal{L}}{\partial a_j} = (\hat{y}-y)\, w_{2,j}\, \phi'(a_j)$. Any missing factor or wrong factor: 0.
+(1 mark) Correctly identifies $\frac{\partial a_j}{\partial W_{1,jk}} = x_k$. Wrong or missing: 0.
+(1 mark) Writes correct final expression with all four factors and correct indices. Any wrong factor, sign error, or missing indices: 0.
+
+Strict policy: Do not give benefit of the doubt. Award a mark only if the step is mathematically correct.
+
+Output format:
+Score: <score>/4
+Deductions:
+- <criterion>: one sentence to the student — what was wrong and the correct answer in brief.
+If full marks: "Deductions: None — good job."
+
+
+Q2.3:
+Task: Grade Question 2 Part (3) only [3 marks]. The student must explain why ReLU units become "dead" and why a unit with $a_j < 0$ for all training examples stops learning, using the expression for $\frac{\partial \mathcal{L}}{\partial a_j}$.
+
+Rubric (3 marks, strict — award 0 or 1 per criterion, no partial credit within a criterion):
+(1 mark) States that a dead ReLU has $a_j < 0$ for all inputs, so $\phi(a_j) = 0$ and the unit always outputs zero. Vague statements without this reasoning: 0.
+(1 mark) States that $\phi'(a_j) = 0$ when $a_j < 0$, therefore $\frac{\partial \mathcal{L}}{\partial a_j} = (\hat{y}-y)\, w_{2,j}\, \phi'(a_j) = 0$. Must show the connection through $\phi'$. Saying "gradient is zero" without this link: 0.
+(1 mark) Concludes that zero gradient means the weights and bias for that unit never update, so it can never reactivate. Missing this conclusion: 0.
+
+Strict policy: Do not give benefit of the doubt. Award a mark only if the concept is clearly and correctly stated.
+
+Output format:
+Score: <score>/3
+Deductions:
+- <criterion>: one sentence to the student — what was missing and what was expected in brief.
+If full marks: "Deductions: None — good job."
